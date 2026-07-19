@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JALDISE | Merchant Partner Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans flex flex-col min-h-screen">
+
+    <!-- TOP HEADER -->
+    <header class="bg-gray-950 px-6 py-4 flex justify-between items-center border-b border-gray-800">
+        <div class="flex items-center space-x-3">
+            <!-- App Logo Visual Theme -->
+            <div class="w-9 h-9 bg-yellow-400 rounded-full flex items-center justify-center text-black font-black text-sm">JS</div>
+            <span class="text-xl font-black text-white tracking-wide">JALDI<span class="text-yellow-400">SE</span> <span class="text-gray-400 font-medium text-sm">Partner</span></span>
+        </div>
+        
+        <!-- Restaurant Selector Context -->
+        <div class="flex items-center space-x-4">
+            <div class="bg-gray-800 px-4 py-1.5 rounded-xl border border-gray-700 flex items-center space-x-2">
+                <span class="text-emerald-400 text-xs">●</span>
+                <span class="font-bold text-sm text-gray-200">Sharma Dhaba (Hazratganj)</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-64 bg-gray-950 p-4 space-y-2 border-r border-gray-800">
+            <div class="text-gray-500 text-xs font-bold uppercase tracking-wider px-3 mb-4">Store Panel</div>
+            
+            <button onclick="switchMerchantTab('live-orders')" id="mbtn-live-orders" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl bg-yellow-400 text-black font-bold transition">
+                <span>🔔</span> <span>Live Orders</span>
+            </button>
+            <button onclick="switchMerchantTab('menu-items')" id="mbtn-menu-items" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-800 text-gray-300 hover:text-white transition">
+                <span>🍔</span> <span>Saman & Menu</span>
+            </button>
+            <button onclick="switchMerchantTab('earnings')" id="mbtn-earnings" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-800 text-gray-300 hover:text-white transition">
+                <span>💰</span> <span>Business Insights</span>
+            </button>
+        </aside>
+
+        <!-- MAIN WINDOW DISPLAY -->
+        <main class="flex-1 p-8 overflow-y-auto">
+
+            <!-- TAB 1: LIVE ORDERS TRACKING -->
+            <div id="msec-live-orders" class="space-y-6">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-black tracking-tight text-white">Active Incoming Orders</h1>
+                    <span class="bg-gray-800 text-yellow-400 px-3 py-1 rounded-full text-xs font-bold border border-yellow-400/20">Auto-Refresh Active</span>
+                </div>
+
+                <!-- Grid of Live Order Tickets -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Ticket 1 -->
+                    <div class="bg-gray-950 border border-gray-800 rounded-2xl overflow-hidden shadow-xl">
+                        <div class="bg-gray-900 px-4 py-3 flex justify-between items-center border-b border-gray-800">
+                            <div>
+                                <span class="text-xs text-gray-400 font-mono">ID: #JS-9842</span>
+                                <h4 class="font-bold text-sm text-yellow-400 mt-0.5">Customer: Amit Kumar</h4>
+                            </div>
+                            <span class="bg-orange-500/10 text-orange-400 border border-orange-500/20 text-xs px-2.5 py-1 rounded-full font-bold">Preparing</span>
+                        </div>
+                        <div class="p-4 space-y-2 text-sm text-gray-300">
+                            <div class="flex justify-between font-medium">
+                                <span>1x Special Paneer Tikka</span>
+                                <span class="text-gray-400">₹249</span>
+                            </div>
+                            <div class="flex justify-between font-medium">
+                                <span>2x Butter Naan</span>
+                                <span class="text-gray-400">₹80</span>
+                            </div>
+                            <div class="border-t border-gray-800 my-2 pt-2 flex justify-between font-bold text-white text-base">
+                                <span>Total Bill</span>
+                                <span class="text-yellow-400">₹329</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-gray-900/50 flex space-x-2 border-t border-gray-800">
+                            <button onclick="alert('Order Dispatched! JALDISE Rider assigned.')" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 rounded-xl text-xs transition">Mark as Food Ready</button>
+                            <button class="px-4 py-2 bg-red-950/40 hover:bg-red-900/40 text-red-400 border border-red-900/30 rounded-xl text-xs transition">Reject</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MENU & SAMAN MANAGEMENT (Hidden by default) -->
+            <div id="msec-menu-items" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-black tracking-tight text-white">Manage Food & Dishes</h1>
+                    <button class="bg-yellow-400 hover:bg-yellow-500 text-black px-4 py-2 rounded-xl font-bold text-xs transition">+ Add New Dish</button>
+                </div>
+
+                <div class="bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-900 text-gray-400 text-xs font-bold uppercase border-b border-gray-800">
+                                <th class="p-4">Item Details</th>
+                                <th class="p-4">Price</th>
+                                <th class="p-4">Category Link</th>
+                                <th class="p-4">Availability State</th>
+                                <th class="p-4 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-800 text-sm text-gray-300">
+                            <tr>
+                                <td class="p-4 font-bold text-white">Special Paneer Tikka</td>
+                                <td class="p-4 font-mono font-bold text-yellow-400">₹249.00</td>
+                                <td class="p-4"><span class="bg-orange-950/60 text-orange-400 border border-orange-900/40 px-2 py-0.5 rounded text-xs font-semibold">Food</span></td>
+                                <td class="p-4"><span class="bg-emerald-950 text-emerald-400 border border-emerald-900 text-xs px-2 py-0.5 rounded-full font-bold">In Stock</span></td>
+                                <td class="p-4 text-right">
+                                    <button class="text-xs font-bold text-gray-400 hover:text-white transition">Out of Stock Karo</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-white">Butter Naan</td>
+                                <td class="p-4 font-mono font-bold text-yellow-400">₹40.00</td>
+                                <td class="p-4"><span class="bg-orange-950/60 text-orange-400 border border-orange-900/40 px-2 py-0.5 rounded text-xs font-semibold">Food</span></td>
+                                <td class="p-4"><span class="bg-emerald-950 text-emerald-400 border border-emerald-900 text-xs px-2 py-0.5 rounded-full font-bold">In Stock</span></td>
+                                <td class="p-4 text-right">
+                                    <button class="text-xs font-bold text-gray-400 hover:text-white transition">Out of Stock Karo</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 3: EARNINGS INSIGHTS (Hidden by default) -->
+            <div id="msec-earnings" class="hidden space-y-6">
+                <h1 class="text-2xl font-black tracking-tight text-white">Store Sales Dashboard</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-xl">
+                        <p class="text-xs font-medium text-gray-400 uppercase tracking-wide">Today's Store Payout</p>
+                        <h3 class="text-3xl font-black mt-2 text-white">₹3,450</h3>
+                        <p class="text-xs text-emerald-400 mt-1">From 12 orders completed</p>
+                    </div>
+                    <div class="bg-gray-950 border border-gray-800 p-6 rounded-2xl shadow-xl">
+                        <p class="text-xs font-medium text-gray-400 uppercase tracking-wide">Pending Settlement</p>
+                        <h3 class="text-3xl font-black mt-2 text-yellow-400">₹1,120</h3>
+                        <p class="text-xs text-gray-400 mt-1">Processing to bank</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- UI SWITCH ROUTING SCRIPT -->
+    <script>
+        function switchMerchantTab(tabId) {
+            // Hide all sub sections
+            document.getElementById('msec-live-orders').classList.add('hidden');
+            document.getElementById('msec-menu-items').classList.add('hidden');
+            document.getElementById('msec-earnings').classList.add('hidden');
+            
+            // Clean sidebar state buttons
+            const buttons = ['mbtn-live-orders', 'mbtn-menu-items', 'mbtn-earnings'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(btn);
+                el.className = "w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl hover:bg-gray-800 text-gray-300 hover:text-white transition";
+            });
+
+            // Make active screen panel visible
+            document.getElementById('msec-' + tabId).classList.remove('hidden');
+
+            // Set current selected active action styling
+            const activeBtn = document.getElementById('mbtn-' + tabId);
+            activeBtn.className = "w-full text-left flex items-center space-x-3 px-4 py-3 rounded-xl bg-yellow-400 text-black font-bold transition";
+        }
+    </script>
+</body>
+</html>

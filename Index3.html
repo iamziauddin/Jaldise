@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JALDISE | Super Admin Control Tower</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 flex flex-col min-h-screen">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-black text-white px-6 py-4 flex justify-between items-center shadow-lg border-b-4 border-yellow-400">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-black text-xs">JS</div>
+            <span class="text-xl font-black tracking-wider text-yellow-400">JALDI<span class="text-white">SE</span> CONTROL TOWER</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="bg-red-600 text-white text-xs px-3 py-1 rounded-full font-bold animate-pulse">● System Live</span>
+            <div class="text-right">
+                <p class="text-sm font-bold">Mohammad Ziauddin</p>
+                <p class="text-xs text-gray-400">Root Admin</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="w-64 bg-gray-900 text-gray-300 flex flex-col border-r border-gray-800">
+            <div class="p-4 border-b border-gray-800 bg-gray-950 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                Core Management
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <button onclick="switchTab('overview')" id="btn-overview" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg bg-yellow-400 text-black font-bold transition">
+                    <span>📊</span> <span>Overview Stats</span>
+                </button>
+                <button onclick="switchTab('restaurants')" id="btn-restaurants" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 hover:text-white transition">
+                    <span>🏪</span> <span>Manage Restaurants</span>
+                </button>
+                <button onclick="switchTab('orders')" id="btn-orders" class="w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 hover:text-white transition">
+                    <span>📦</span> <span>Global Orders</span>
+                </button>
+            </nav>
+            <div class="p-4 border-t border-gray-800 text-xs text-center text-gray-600">
+                Jaldise v1.0.0 © 2026
+            </div>
+        </aside>
+
+        <!-- MAIN MAIN PANEL WINDOW -->
+        <main class="flex-1 p-8 overflow-y-auto">
+            
+            <!-- SECTION 1: OVERVIEW STATS -->
+            <div id="section-overview" class="space-y-6">
+                <h1 class="text-3xl font-black text-gray-900 tracking-tight">System Performance Overview</h1>
+                
+                <!-- Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <p class="text-sm font-medium text-gray-500 uppercase">Total System Volume</p>
+                        <h3 class="text-3xl font-black mt-2 text-gray-900">₹85,750</h3>
+                        <span class="text-xs font-bold text-emerald-600">↑ 12% today</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <p class="text-sm font-medium text-gray-500 uppercase">Food Category (JALDISE)</p>
+                        <h3 class="text-3xl font-black mt-2 text-orange-600">₹45,200</h3>
+                        <p class="text-xs text-gray-400 mt-1">18 Restaurants Active</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <p class="text-sm font-medium text-gray-500 uppercase">Grocery Volume</p>
+                        <h3 class="text-3xl font-black mt-2 text-green-600">₹28,150</h3>
+                        <p class="text-xs text-gray-400 mt-1">5 Dark Stores Active</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+                        <p class="text-sm font-medium text-gray-500 uppercase">Medicine Volume</p>
+                        <h3 class="text-3xl font-black mt-2 text-blue-600">₹12,400</h3>
+                        <p class="text-xs text-gray-400 mt-1">3 Pharmacies Active</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activities Block -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 mt-8">
+                    <h3 class="text-lg font-bold mb-4">Live Platform Ticker</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-sm bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <span class="font-medium text-gray-700">🏪 <strong>Sharma Dhaba</strong> accepted order #JS-9842 (Food)</span>
+                            <span class="text-gray-400 text-xs">2 mins ago</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <span class="font-medium text-gray-700">💊 <strong>Apollo Pharmacy</strong> updated stock for Paracetamol</span>
+                            <span class="text-gray-400 text-xs">5 mins ago</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm bg-gray-50 p-3 rounded-xl border border-gray-100">
+                            <span class="font-medium text-gray-700">👤 New user registered from Aliganj, Lucknow</span>
+                            <span class="text-gray-400 text-xs">12 mins ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: MANAGE RESTAURANTS (Hidden by default) -->
+            <div id="section-restaurants" class="hidden space-y-6">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-3xl font-black text-gray-900 tracking-tight">Vendor Profiles & Approval</h1>
+                    <button class="bg-black text-yellow-400 px-5 py-2.5 rounded-xl font-bold text-sm shadow hover:bg-gray-800 transition">+ Add New Merchant</button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 font-bold text-xs uppercase border-b border-gray-200">
+                                <th class="p-4">Merchant Name</th>
+                                <th class="p-4">Category</th>
+                                <th class="p-4">Total Orders Handled</th>
+                                <th class="p-4">Payout Status</th>
+                                <th class="p-4 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr>
+                                <td class="p-4 font-bold text-gray-900">Sharma Dhaba</td>
+                                <td class="p-4"><span class="bg-orange-100 text-orange-800 px-2 py-0.5 rounded text-xs font-semibold">Food</span></td>
+                                <td class="p-4 font-medium">1,240 Orders</td>
+                                <td class="p-4 text-emerald-600 font-semibold">Cleared</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-xs font-bold border border-gray-300 px-3 py-1 rounded-lg text-gray-600 hover:bg-gray-50 mr-2">Config</button>
+                                    <button class="text-xs font-bold bg-red-50 text-red-600 px-3 py-1 rounded-lg hover:bg-red-100">Suspend</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-bold text-gray-900">BigKart Groceries</td>
+                                <td class="p-4"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-semibold">Grocery</span></td>
+                                <td class="p-4 font-medium">852 Orders</td>
+                                <td class="p-4 text-emerald-600 font-semibold">Cleared</td>
+                                <td class="p-4 text-right">
+                                    <button class="text-xs font-bold border border-gray-300 px-3 py-1 rounded-lg text-gray-600 hover:bg-gray-50 mr-2">Config</button>
+                                    <button class="text-xs font-bold bg-red-50 text-red-600 px-3 py-1 rounded-lg hover:bg-red-100">Suspend</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 3: GLOBAL ORDERS (Hidden by default) -->
+            <div id="section-orders" class="hidden space-y-6">
+                <h1 class="text-3xl font-black text-gray-900 tracking-tight">Global Order Streams</h1>
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-500 font-bold text-xs uppercase border-b border-gray-200">
+                                <th class="p-4">Order ID</th>
+                                <th class="p-4">Store/Restaurant</th>
+                                <th class="p-4">Customer</th>
+                                <th class="p-4">Bill Amount</th>
+                                <th class="p-4">Tracking State</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 text-sm">
+                            <tr>
+                                <td class="p-4 font-mono font-bold text-gray-600">#JS-9842</td>
+                                <td class="p-4 font-semibold text-gray-900">Sharma Dhaba</td>
+                                <td class="p-4 text-gray-500">Amit Kumar</td>
+                                <td class="p-4 font-bold">₹340.00</td>
+                                <td class="p-4"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold">Food / Preparing</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-mono font-bold text-gray-600">#JS-9841</td>
+                                <td class="p-4 font-semibold text-gray-900">Apollo Pharmacy</td>
+                                <td class="p-4 text-gray-500">Rohan Verma</td>
+                                <td class="p-4 font-bold">₹120.00</td>
+                                <td class="p-4"><span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full font-bold">Out for Delivery</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- SIMPLE CONTROLLER SCRIPT FOR ADMINISTRATIVE ROUTING -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all structural blocks
+            document.getElementById('section-overview').classList.add('hidden');
+            document.getElementById('section-restaurants').classList.add('hidden');
+            document.getElementById('section-orders').classList.add('hidden');
+            
+            // Remove selection styles from all sidebar links
+            const buttons = ['btn-overview', 'btn-restaurants', 'btn-orders'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(btn);
+                el.className = "w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 hover:text-white transition";
+            });
+
+            // Make targeted window block visible
+            document.getElementById('section-' + tabId).classList.remove('hidden');
+
+            // Apply selected focus state styles
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.className = "w-full text-left flex items-center space-x-3 px-4 py-3 rounded-lg bg-yellow-400 text-black font-bold transition";
+        }
+    </script>
+</body>
+</html>
